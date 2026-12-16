@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Forget Me Knight — GFMN Mini-Game · Version 1</title>
+    <meta
+      name="description"
+      content="Forget Me Knight: a medieval pixel-art endless runner from Gallery Forget Me Not. A dragon stole the princess. The knight has a horse and very little patience."
+    />
+    <meta name="theme-color" content="#F2F0E9" />
+    <meta property="og:title" content="Forget Me Knight — GFMN Mini-Game · Version 1" />
+    <meta
+      property="og:description"
+      content="One knight. One horse. One flower-strewn trail. A pixel-art endless chase from Gallery Forget Me Not."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/PressStart2P-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/VT323-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <a class="skip-link" href="#stage">Skip to the game</a>
+
+    <svg width="0" height="0" class="svg-sprite" aria-hidden="true" focusable="false">
+      <symbol id="gpmn-seal" viewBox="0 0 32 32">
+        <rect x="1" y="1" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" />
+        <rect x="4" y="4" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1" opacity=".35" />
+        <g fill="#6B91CB">
+          <rect x="13" y="6" width="6" height="6" />
+          <rect x="7" y="11" width="6" height="7" />
+          <rect x="19" y="11" width="6" height="7" />
+          <rect x="10" y="18" width="6" height="6" />
+          <rect x="16" y="18" width="6" height="6" />
+        </g>
+        <rect x="13" y="12" width="6" height="7" fill="#E6C875" />
+        <rect x="15" y="14" width="2" height="2" fill="#202020" />
+        <rect x="10" y="25" width="1" height="2" fill="#6B91CB" />
+        <rect x="21" y="25" width="1" height="2" fill="#6B91CB" />
+      </symbol>
+      <symbol id="gpmn-speaker" viewBox="0 0 16 16">
+        <g fill="currentColor">
+          <rect x="1" y="6" width="3" height="4" />
+          <rect x="4" y="4" width="2" height="8" />
+          <rect x="6" y="2" width="2" height="12" />
+          <rect x="10" y="5" width="1" height="2" />
+          <rect x="11" y="4" width="1" height="1" />
+          <rect x="11" y="9" width="1" height="2" />
+          <rect x="12" y="7" width="1" height="1" />
+          <rect x="12" y="9" width="1" height="1" />
+        </g>
+      </symbol>
+      <symbol id="gpmn-speaker-off" viewBox="0 0 16 16">
+        <g fill="currentColor">
+          <rect x="1" y="6" width="3" height="4" />
+          <rect x="4" y="4" width="2" height="8" />
+          <rect x="6" y="2" width="2" height="12" />
+          <rect x="10" y="6" width="1" height="1" />
+          <rect x="11" y="7" width="1" height="1" />
+          <rect x="12" y="8" width="1" height="1" />
+          <rect x="13" y="9" width="1" height="1" />
+          <rect x="13" y="6" width="1" height="1" />
+          <rect x="12" y="7" width="1" height="1" />
+          <rect x="11" y="8" width="1" height="1" />
+          <rect x="10" y="9" width="1" height="1" />
+        </g>
+      </symbol>
+    </svg>
+
+    <div class="page">
+      <header class="masthead">
+        <div class="brand">
+          <span class="brand__seal" aria-hidden="true">
+            <svg viewBox="0 0 32 32" class="seal-svg"><use href="#gpmn-seal" /></svg>
+          </span>
+          <span class="brand__text">
+            <strong>GFMN</strong>
+            <span>Gallery Forget Me Not</span>
+          </span>
+        </div>
+        <p class="masthead__note"><span>Version 1</span> <span class="dot">·</span> <a href="https://www.instagram.com/galleryfmn/" target="_blank" rel="noreferrer">Follow @galleryfmn</a></p>
+      </header>
+
+      <main class="folio">
+        <div class="folio__rubric">
+          <p class="folio__kicker">Forget Me Knight</p>
+          <span class="rule" aria-hidden="true"></span>
+          <p class="folio__note">An endless chase in the meadows of Forget-Me-Not</p>
+        </div>
+
+        <div class="stage" id="stage" data-state="cutscene" data-phase="day">
+          <canvas
+            id="game"
+            width="480"
+            height="270"
+            role="img"
+            aria-label="A pixel-art knight on a galloping horse runs through themed environments, collecting floating forget-me-not flowers and leaping hazards while a dragon flies ahead with the princess. Swipe up or down on touch screens to leap or duck."
+          ></canvas>
+
+          <div class="hud" id="hud" aria-hidden="true">
+            <div class="hud__chip hud__chip--best">BEST <span id="hud-best">00000</span></div>
+            <div class="hud__chip hud__chip--score">SCORE <span id="hud-score">00000</span></div>
+          </div>
+
+          <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+          <div class="idle-reminder" id="idle-reminder" hidden>
+            <p>Hope you're enjoying the game! Are you in our Discord Server?</p>
+          </div>
+
+          <section class="panel panel--title" id="panel-title" hidden aria-labelledby="title-heading">
+            <div class="panel__card panel__card--title">
+              <div class="panel__seal" aria-hidden="true">
+                <svg viewBox="0 0 32 32" class="seal-svg"><use href="#gpmn-seal" /></svg>
+              </div>
+              <p class="eyebrow">A GFMN mini-game</p>
+              <h1 id="title-heading">Forget Me<br /><span>Knight</span></h1>
+              <p class="story">
+                A dragon stole the princess from the forget-me-not meadow. A knight, a horse, and very little patience
+                gave chase.
+              </p>
+              <ul class="keys" aria-label="Controls">
+                <li><kbd>Space</kbd><kbd>↑</kbd><span>leap / double-jump</span></li>
+                <li><kbd>↓</kbd><span>duck</span></li>
+                <li><kbd>P</kbd><span>pause</span></li>
+              </ul>
+              <button class="btn btn--primary" id="btn-start" type="button">Start</button>
+              <p class="panel__foot">Best <span id="title-best">00000</span> <span class="dot">·</span> Tap to leap</p>
+            </div>
+          </section>
+
+          <section class="panel panel--small" id="panel-pause" hidden aria-labelledby="pause-heading">
+            <div class="panel__card panel__card--small">
+              <p class="eyebrow">Halted</p>
+              <h2 id="pause-heading">The horse would like a word.</h2>
+              <div class="row">
+                <button class="btn btn--primary" id="btn-resume" type="button">Resume the ride</button>
+                <button class="btn btn--ghost" id="btn-quit" type="button">Back to the title</button>
+              </div>
+              <p class="panel__hint"><kbd>P</kbd> or <kbd>Esc</kbd> to resume</p>
+            </div>
+          </section>
+
+          <section class="panel panel--over" id="panel-over" hidden aria-labelledby="over-heading">
+            <div class="panel__over-wrap">
+              <span class="over__logo over__logo--left" aria-hidden="true"><svg viewBox="0 0 32 32" class="seal-svg"><use href="#gpmn-seal" /></svg></span>
+              <div class="panel__card panel__card--over">
+              <p class="eyebrow" id="over-eyebrow">The trail goes cold</p>
+              <h2 id="over-heading">Unhorsed.</h2>
+              <p class="over__score"><span>SCORE</span> <strong id="over-score">00000</strong></p>
+              <p class="over__best" id="over-best">BEST 00000</p>
+              <p class="over__line" id="over-line">The horse is fine. The horse is always fine.</p>
+              <div class="row">
+                <button class="btn btn--primary" id="btn-retry" type="button">Ride again</button>
+                <button class="btn btn--ghost" id="btn-home" type="button">Title screen</button>
+              </div>
+              <p class="panel__hint">Press <kbd>Space</kbd> to ride again</p>
+              </div>
+              <span class="over__logo over__logo--right" aria-hidden="true"><svg viewBox="0 0 32 32" class="seal-svg"><use href="#gpmn-seal" /></svg></span>
+            </div>
+          </section>
+
+          <div class="captions" id="captions" hidden>
+            <p class="captions__label">Prologue</p>
+            <p class="captions__text" id="caption-text"></p>
+          </div>
+
+          <button class="skip" id="btn-skip" type="button" hidden>
+            Skip intro <span aria-hidden="true">›</span>
+          </button>
+
+          <div class="stage__corner stage__corner--tl" aria-hidden="true"></div>
+          <div class="stage__corner stage__corner--tr" aria-hidden="true"></div>
+          <div class="stage__corner stage__corner--bl" aria-hidden="true"></div>
+          <div class="stage__corner stage__corner--br" aria-hidden="true"></div>
+        </div>
+
+        <div class="controls">
+          <div class="controls__hints" aria-hidden="true">
+            <span><kbd>Space</kbd> / <kbd>↑</kbd> / swipe up — leap / double-jump</span>
+            <span><kbd>↓</kbd> / swipe down — duck</span>
+            <span><kbd>P</kbd> — pause</span>
+          </div>
+          <div class="controls__touch">
+            <button class="pad pad--duck" id="btn-duck" type="button" aria-label="Duck">
+              <span class="pad__glyph" aria-hidden="true">↓</span>
+              <span class="pad__label">Duck</span>
+            </button>
+            <button class="pad pad--jump" id="btn-jump" type="button" aria-label="Leap">
+              <span class="pad__glyph" aria-hidden="true">↑</span>
+              <span class="pad__label">Leap</span>
+            </button>
+          </div>
+          <div class="controls__actions">
+            <button class="icon-btn" id="btn-pause" type="button" aria-label="Pause the game" title="Pause (P)">
+              <span class="icon-pause" aria-hidden="true"><i></i><i></i></span>
+            </button>
+            <button class="icon-btn" id="btn-mute" type="button" aria-label="Mute sound" aria-pressed="false" title="Mute (M)">
+              <svg viewBox="0 0 16 16" class="icon-speaker icon-speaker--on" aria-hidden="true"><use href="#gpmn-speaker" /></svg>
+              <svg viewBox="0 0 16 16" class="icon-speaker icon-speaker--off" aria-hidden="true"><use href="#gpmn-speaker-off" /></svg>
+            </button>
+          </div>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <p class="footer__mark"><span>GFMN</span> <span class="dot">·</span> Gallery Forget Me Not</p>
+        <p class="footer__note">Original pixel art and chiptune. No accounts, no ads, no tracking. Just a horse with opinions.</p>
+      </footer>
+    </div>
+
+    <p class="sr-only" id="live-status" role="status" aria-live="polite"></p>
+
+    <noscript>
+      <p style="text-align: center; padding: 2rem">Forget Me Knight needs JavaScript to ride. Please enable it.</p>
+    </noscript>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
