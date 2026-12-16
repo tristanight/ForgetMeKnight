@@ -1,6 +1,6 @@
 # Forget Me Knight
 
-**[▶ Play Now](https://tristanight.github.io/ForgetMeKnight/)**
+**[▶ Play Now](https://tristanight.github.io/ForgetMeKnight/)** 🌸
 
 A dragon has flown off with the princess. You’re a knight on horseback, and the chase is on.
 
