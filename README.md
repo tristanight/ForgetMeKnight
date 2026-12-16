@@ -17,7 +17,8 @@ Jump with **Space** or tap. Jump again in midair, duck with **↓** and catch th
 The game draws its sprites in code and synthesises its music and effects. Press Start 2P and VT323 ship with their [font licences](public/fonts/).
 
 <img width="481" height="732" alt="image" src="https://github.com/user-attachments/assets/31f2ba06-9275-44a2-86c8-d5cf04424f94" />
-> _screenshot of title screen during gameplay_
+
+> *screenshot of title screen during gameplay*
 
 ## Development credits
 
