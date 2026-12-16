@@ -6,6 +6,14 @@ In this minimalist pixel-art endless runner by **Gallery Forget Me Not (GFMN)**,
 
 Forget Me Knight is the first game planned for the GFMN Arcade.
 
+## Version 1.0.0
+
+[How to play](docs/HOW-TO-PLAY.md) · [Build and run locally](docs/BUILD.md) · [Release notes](CHANGELOG.md)
+
+Jump with **Space** or tap. Jump again in midair, duck with **↓** and catch the floating flower for temporary protection. The five regions loop after Water, and each rescue makes the next ride faster.
+
+The game draws its sprites in code and synthesises its music and effects. Press Start 2P and VT323 ship with their [font licences](public/fonts/).
+
 ## Development credits
 
 GFMN created the concept and directed the art. Thanks to Manus AI for helping prototype the game.
